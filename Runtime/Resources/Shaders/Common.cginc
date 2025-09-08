@@ -59,7 +59,7 @@ v2f vert(appdata_t v) {
       }
   }
 
-  OUT.color = v.color * _FillColor;
+  OUT.color = v.color;
   return OUT;
 }
 
@@ -72,11 +72,13 @@ fixed4 fragSdf(v2f IN, float sdf) {
   const half invAlphaPrecision = half(1.0/alphaPrecision);
   IN.color.a = round(IN.color.a * alphaPrecision)*invAlphaPrecision;
 
-  float4 fillColor = IN.color * (tex2D(_MainTex, IN.texcoord) + _TextureSampleAdd);
+  float4 fillColor = IN.color * _FillColor *
+    (tex2D(_MainTex, IN.texcoord) + _TextureSampleAdd);
+  float4 outlineColor = IN.color * _OutlineColor;
 
   float4 color;
-  ColorFromSdf_float(sdf, fillColor, _OutlineColor, _OutlineWidth, color);
-  
+  ColorFromSdf_float(sdf, fillColor, outlineColor, _OutlineWidth, color);
+
 #ifdef UNITY_UI_CLIP_RECT
   half2 m = saturate((_ClipRect.zw - _ClipRect.xy - abs(IN.mask.xy)) * IN.mask.zw);
   color.a *= m.x * m.y;

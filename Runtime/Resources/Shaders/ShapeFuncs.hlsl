@@ -6,7 +6,7 @@
 void CircleSdf_float(float2 uv, float2 size, out float sdf) {
     float2 xy = uv * size;
     float2 center = size * 0.5f;
-    float radius = min(size.x, size.y) * 0.5f;
+    float radius = min(size.x, size.y) * 0.5f - 0.5f;
 
     sdf = distance(xy, center) - radius;
 }
@@ -14,7 +14,7 @@ void CircleSdf_float(float2 uv, float2 size, out float sdf) {
 void CircleSdf_half(half2 uv, half2 size, out half sdf) {
     half2 xy = uv * size;
     half2 center = size * 0.5f;
-    half radius = min(size.x, size.y) * 0.5f;
+    half radius = min(size.x, size.y) * 0.5f - 0.5f;
 
     sdf = distance(xy, center) - radius;
 }
@@ -22,7 +22,7 @@ void CircleSdf_half(half2 uv, half2 size, out half sdf) {
 void PillSdf_float(float2 uv, float2 size, out float sdf) {
   float2 xy = uv * size;
   float2 center = size * 0.5f;
-  float radius = min(size.x, size.y) * 0.5f;
+  float radius = min(size.x, size.y) * 0.5f - 0.5f;
 
   xy = xy - center;
   float2 delta = max(0, abs(xy) - center + radius); // magic
@@ -32,7 +32,7 @@ void PillSdf_float(float2 uv, float2 size, out float sdf) {
 void PillSdf_half(half2 uv, half2 size, out half sdf) {
   half2 xy = uv * size;
   half2 center = size * 0.5f;
-  half radius = min(size.x, size.y) * 0.5f;
+  half radius = min(size.x, size.y) * 0.5f - 0.5f;
 
   xy = xy - center;
   half2 delta = max(0, abs(xy) - center + radius); // magic
@@ -42,7 +42,7 @@ void PillSdf_half(half2 uv, half2 size, out half sdf) {
 void EllipseSdf_float(float2 uv, float2 size, out float sdf) {
     float2 xy = uv * size;
     float2 center = size * 0.5f;
-    float2 radius = center;
+    float2 radius = center - 0.5f;
 
     // See https://github.com/0xfaded/ellipse_demo/issues/1
     float2 p = abs(xy - center);
@@ -71,7 +71,7 @@ void EllipseSdf_float(float2 uv, float2 size, out float sdf) {
 void EllipseSdf_half(half2 uv, half2 size, out half sdf) {
     half2 xy = uv * size;
     half2 center = size * 0.5f;
-    half2 radius = center;
+    half2 radius = center - 0.5f;
 
     // See https://github.com/0xfaded/ellipse_demo/issues/1
     half2 p = abs(xy - center);
